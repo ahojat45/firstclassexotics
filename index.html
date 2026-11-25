@@ -12,6 +12,8 @@
 <meta charset="UTF-8"/><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/FC_LOGO.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="google-site-verification" content="JdZqRidBszIV2nyUNKS8dhzZde0Bgdz1LQwMFr1NIDQ" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin/>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1280&q=70&auto=format&fit=crop" imagesrcset="https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=960&q=70&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1280&q=70&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1920&q=70&auto=format&fit=crop 1920w" imagesizes="100vw" fetchpriority="high"/>
 <meta name="referrer" content="no-referrer-when-downgrade"/>
 <title>Exotic Car Rental Orange County | First Class Exotics</title>
 <meta name="description" content="SoCal's #1 family-owned exotic car rental. Lamborghini, Ferrari, McLaren & Rolls-Royce delivered to Newport Beach, Irvine, Beverly Hills & beyond. Call today."/>
@@ -304,10 +306,8 @@ nav.scrolled{top:0;width:100%;max-width:100%;border-radius:0;background:rgba(5,5
 .hero-reel{position:absolute;inset:0;z-index:0}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s var(--ease);background-size:cover;background-position:center}
 .hero-slide.active{opacity:1}
-.hero-slide:nth-child(1){background-image:linear-gradient(112deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,.06) 100%),url('https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1800&q=90');background-size:cover;background-position:center}
-.hero-slide:nth-child(2){background-image:linear-gradient(112deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,.06) 100%),url('https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1800&q=90');background-size:cover;background-position:center}
-.hero-slide:nth-child(3){background-image:linear-gradient(112deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,.06) 100%),url('https://images.unsplash.com/photo-1748091677370-a4f14bd24943?w=1800&q=90');background-size:cover;background-position:center}
-.hero-slide:nth-child(4){background-image:linear-gradient(112deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,.06) 100%),url('https://images.unsplash.com/photo-1743889291783-e9c726aef9ea?w=1800&q=90');background-size:cover;background-position:center}
+.hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(112deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,.06) 100%);pointer-events:none}
 .hero-content{position:relative;z-index:2;width:100%;padding:0 5.5rem 6.5rem}
 .hero-eyebrow{display:flex;align-items:center;gap:1.2rem;margin-bottom:2rem}
 .hero-eyebrow-line{width:48px;height:1px;background:linear-gradient(to right,var(--gold),var(--gold-2))}
@@ -749,10 +749,10 @@ footer{background:var(--dark-2);border-top:1px solid rgba(155,0,6,.1);padding:6.
 <!-- HERO -->
 <section class="hero">
   <div class="hero-reel" id="heroReel">
-    <div class="hero-slide active"></div>
-    <div class="hero-slide"></div>
-    <div class="hero-slide"></div>
-    <div class="hero-slide"></div>
+    <div class="hero-slide active"><img src="https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1280&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=960&q=70&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1280&q=70&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1770135144500-7fe4152a2bd5?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" loading="eager" decoding="async" alt="Exotic car rental in Orange County"/></div>
+    <div class="hero-slide"><img data-srcset="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=960&q=70&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1280&q=70&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1920&q=70&auto=format&fit=crop 1920w" data-src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1280&q=70&auto=format&fit=crop" sizes="100vw" width="1920" height="1080" decoding="async" alt=""/></div>
+    <div class="hero-slide"><img data-srcset="https://images.unsplash.com/photo-1748091677370-a4f14bd24943?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1748091677370-a4f14bd24943?w=960&q=70&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1748091677370-a4f14bd24943?w=1280&q=70&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1748091677370-a4f14bd24943?w=1920&q=70&auto=format&fit=crop 1920w" data-src="https://images.unsplash.com/photo-1748091677370-a4f14bd24943?w=1280&q=70&auto=format&fit=crop" sizes="100vw" width="1920" height="1080" decoding="async" alt=""/></div>
+    <div class="hero-slide"><img data-srcset="https://images.unsplash.com/photo-1743889291783-e9c726aef9ea?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1743889291783-e9c726aef9ea?w=960&q=70&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1743889291783-e9c726aef9ea?w=1280&q=70&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1743889291783-e9c726aef9ea?w=1920&q=70&auto=format&fit=crop 1920w" data-src="https://images.unsplash.com/photo-1743889291783-e9c726aef9ea?w=1280&q=70&auto=format&fit=crop" sizes="100vw" width="1920" height="1080" decoding="async" alt=""/></div>
   </div>
   <div class="hero-content">
   <div class="hero-eyebrow">
@@ -2118,7 +2118,12 @@ footer{background:var(--dark-2);border-top:1px solid rgba(155,0,6,.1);padding:6.
     <a href="https://www.instagram.com/1stclassexotics" target="_blank" rel="noopener" class="btn-gold">Follow on Instagram &rarr;</a>
     <a href="https://www.tiktok.com/@firstclassexotics" target="_blank" rel="noopener" class="btn-ghost">Follow on TikTok &rarr;</a>
   </div>
-  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <script>
+(function(){var done=false;function go(){if(done)return;done=true;var sc=document.createElement('script');sc.src='https://elfsightcdn.com/platform.js';sc.async=true;document.body.appendChild(sc);}
+var t=document.querySelector('[class^="elfsight-app-"]');
+if(!t||!('IntersectionObserver' in window)){window.addEventListener('load',go);return;}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect();}},{rootMargin:'800px'}).observe(t);})();
+</script>
   <div class="elfsight-app-e190139a-b69b-47b3-9345-57192bd5ce39" data-elfsight-app-lazy></div>
   <div class="elfsight-app-2c1fd891-04c1-41e3-b373-10268396653b" data-elfsight-app-lazy></div>
 </section>
@@ -2244,7 +2249,12 @@ function nextSlide(){
   si=(si+1)%slides.length;
   slides[si].classList.add('active');dots[si].classList.add('active');
 }
-setInterval(nextSlide,5000);
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.querySelectorAll('.hero-slide img[data-src]').forEach(function(im){im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src');});
+    setInterval(nextSlide,5000);
+  },1500);
+});
 dots.forEach((d,i)=>d.addEventListener('click',()=>{slides[si].classList.remove('active');dots[si].classList.remove('active');si=i;slides[si].classList.add('active');dots[si].classList.add('active');}));
 
 // ── COUNTERS ──
