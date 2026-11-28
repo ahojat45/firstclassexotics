@@ -1,8 +1,61 @@
-# First Class Exotics — handoff (27 Sep 2026, latest section 19 Nov — read START HERE)
+# First Class Exotics — handoff (27 Sep 2026, latest section 27 Nov — read START HERE)
 Paste this whole file into a new Claude session to restore context.
 **`HANDOFF.md` is the authoritative copy.** The dated files are historical snapshots.
 Verified against the repo, production, or Gmail on the date each item is stamped —
 nothing here is carried forward on faith.
+
+## 27 NOV 2026 — HANDOFF (Claude cloud session, work from 24–27 Nov)
+
+### 1. Homepage speed fix — LIVE (commit e1f799f, pushed 24 Nov)
+- Cause (from Joseph Henry's free SEO audit, 20 Nov): mobile LCP 14.8s. Hero slideshow loaded 4 Unsplash photos as CSS backgrounds at w=1800&q=90 (~1.8 MB), all up front.
+- Fix in index.html: slide 1 is now a real <img> (srcset 640/960/1280/1920, q=70, auto=format, fetchpriority=high, preloaded in <head>); slides 2–4 get their src after window load (+1.5s), slideshow starts then; gradient overlay moved to .hero-slide::after; Elfsight platform.js now injected by IntersectionObserver (800px rootMargin) instead of loading up front.
+- Verified live: homepage transfer ~2.4 MB → ~1.1 MB; slide 1 = 144 KB at w=1920 on iMac. npm run test:analytics = 20/20.
+- NOT yet measured: real mobile LCP. PageSpeed Insights hit a daily quota on 24 Nov. Ali to run pagespeed.web.dev (Mobile → LCP) and send a screenshot. If still >4s, next suspects: 3 Google Fonts families, 211 KB inline HTML/CSS.
+- Hero photos are still Unsplash stock, not FCE cars. Suggested: swap in own fleet photos (same responsive setup).
+
+### 2. LEADS ARE ARRIVING BUT BEING MISSED (found 25 Nov) — TOP PRIORITY
+- Site + Netlify Forms work: booking 117 total, wrap-quote 8, gift 1. Each sends an email to ali@firstclassexotics.com from formresponses@netlify.com.
+- Those emails land in Gmail's UPDATES tab, not Primary. 8 of 14 since Oct 30 were UNREAD on 25 Nov.
+- Real leads since Oct 30 (phones/emails in the Netlify emails — search Gmail: from:formresponses@netlify.com):
+  - Randall K. — chrome delete, 2023 Mercedes EQS 580 SUV (24 Nov)
+  - Robert M. — Huracán Spyder, 18–21 May 2027 (19 Nov)
+  - Bryce K. — McLaren Artura Spider, from 4 Dec (19 Nov, UNREAD)
+  - Daniel K. — McLaren 570S, OC delivery, 18–19 Nov (UNREAD, date passed)
+  - Preston D. — Aventador SVJ, from 20 Nov (16 Nov)
+  - Angel G. — chrome delete, 2024 C300 (15 Nov)
+  - Rudolph B. — wrap, 2026 Tesla Model 3, satin/metallic (15 Nov, UNREAD)
+  - Jonathan S. — Urus Mansory, 16 Nov (UNREAD, date passed)
+  - Dylan O. — 911 GT3 RS, 7–11 Oct 2027 (13 Nov, UNREAD)
+  - Melissa F. — matte black wrap, 2020 Range Rover (1 Nov) — earlier handoff says BOOKED
+  - Alexandria D. — Maybach GLS 600, 2–3 Nov (UNREAD, passed)
+  - Ashley A. — SF90, OC delivery, 2 Nov (UNREAD, passed)
+  - Danny C. — matte black full wrap, 2021 Corolla (30 Oct)
+  - Spam: "Sofia Marino" / touristsector.com (23 Nov) — ignore.
+- Two submissions on 25 Nov 11:27am PT (booking + wrap-quote, 8s apart) produced no email → almost certainly Netlify spam filter. Fine.
+- Pushover phone alerts: probably stopped. Pushover is free for 30 days, then a one-time $5 per platform. Set up ~16 Sep → trial likely ended mid-Oct, which matches when leads started going unread. ASK ALI: still getting "NEW RENTAL LEAD" pushes? If not → buy the Pushover license on his phone.
+- TODO: Gmail filter: from:formresponses@netlify.com → Never send to Spam, Always mark important, Star it, Categorize as Primary.
+- TODO (code): submitForm() in index.html shows success even if fetch() returns non-2xx (no res.ok check). Add `if(!res.ok) throw` so a failed lead shows the "call/text Ali" fallback. Check wrap-quote and gift forms for the same pattern. Re-run npm run test:analytics after.
+
+### 3. Google Ads — PAUSE REQUESTED (27 Nov), NOT DONE YET
+- Account: "First Class Exotics", CID 248-826-1812, login ali.hojatkashani@gmail.com (ali@firstclassexotics.com has NO Ads access).
+- Ali wants EVERYTHING paused until he talks to Google. Pause BOTH:
+  1. Campaign "Wraps - Search - OC" (Campaigns → status → Paused)
+  2. Rule "Re-enable morning" (ID 62124553) in Tools → Bulk actions → Rules — otherwise it re-enables the campaign ~7:45am daily.
+  ("Pause at $16/day" rule ID 62144511 can stay; harmless.)
+- Built-in browser on the iMac was signed OUT of Google, so Claude couldn't do it. Ali is doing it from the MacBook.
+- Ali got a new card → must update in Billing → Payment methods (add new card → set as primary → remove old). Only one Ads account, so one update.
+
+### 4. SEO audit (Joseph Henry, 20 Nov, free) — verdict
+- Agree / to do: remove self-serving AggregateRating + review schema on homepage (Google guideline violation); add PPF + ceramic coating pages; link wrap city pages from footer + cross-link each city's wrap ↔ rental page; show address/phone/hours visibly on wrap city pages; rewrite wrap city pages (≈55% duplicate text); per-car pages later; Google Business Profile: add wraps/PPF/ceramic services + weekly photos + review asks.
+- Disagree / not now: separate wrap website (keep a strong /vinyl-wrap hub instead; revisit in 6 months); his 80/100 score is his own scale.
+- Open question for Ali: "48+ exotics" — own fleet or partner network? Make the claim match reality.
+
+### 5. Other projects this week (not in this repo)
+- Injury Pro Law lead-gen (lawyer landing pages): design canvas + downloadable index.html built. Waiting on Ali: domain choice, deal terms with Brandon Naim (flat per-lead price, what counts as qualified), Brandon's real case results/bar # /address.
+- Wedding Pro (The Knot) 1-1 strategy session with Fergal Cassidy: Wed 9 Dec, 11:40am–12:10pm PT, already on the calendar.
+
+---
+
 **Last work commit `18ea2eb`** (handoff: first wrap review + GSC baseline caveat). Last
 commit that changed the SITE: `c901c2f` (Tesla/Escalade before shots), deployed as Netlify
 `6aa9b91e93c7870008490d85` **ready/current**, tree clean.
