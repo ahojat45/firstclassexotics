@@ -1,8 +1,45 @@
-# First Class Exotics — handoff (27 Sep 2026, latest section 27 Nov — read START HERE)
+# First Class Exotics — handoff (27 Sep 2026, latest section 13 Dec — read START HERE)
 Paste this whole file into a new Claude session to restore context.
 **`HANDOFF.md` is the authoritative copy.** The dated files are historical snapshots.
 Verified against the repo, production, or Gmail on the date each item is stamped —
 nothing here is carried forward on faith.
+
+## 13 DEC 2026 — HANDOFF (Claude cloud chat "Lawyer lead landing pages", 19 Nov – 13 Dec)
+Paste this into a new chat. Nothing in the FCE repo changed after 27 Nov (last commit ca3442d).
+The 27 Nov section below this one in HANDOFF.md is still accurate; this section adds status + the non-FCE work.
+
+### A. OPEN ITEMS — NOT VERIFIED SINCE 27–30 NOV (ask Ali first)
+1. **Google Ads pause** — Ali wanted EVERYTHING paused until he talks to Google. Claude could not do it (built-in browser on the iMac was signed out of Google). Ali said he'd do it from the MacBook. Confirm BOTH are off:
+   - Campaign "Wraps - Search - OC" (acct "First Class Exotics", CID 248-826-1812, login ali.hojatkashani@gmail.com)
+   - Rule "Re-enable morning" (ID 62124553, Tools → Bulk actions → Rules) — otherwise it re-enables the campaign ~7:45am daily.
+2. **New card on Google Ads** — Billing → Payment methods → add new card → set as primary → remove old. Only one Ads account.
+3. **Missed leads (found 25 Nov)** — 13 real leads since 30 Oct sat in Gmail's UPDATES tab, 8 unread. Did Ali text Bryce (Artura Spider from 4 Dec), Robert (Huracán Spyder May 2027), Dylan (GT3 RS Oct 2027), Rudolph (Tesla wrap), Randall (EQS chrome delete)? Full list in the 27 Nov section.
+4. **Pushover phone alerts** — probably stopped after the 30-day trial (~mid-Oct). Ask: still getting "NEW RENTAL LEAD" pushes? If not → buy the $5 license in the Pushover app.
+5. **Gmail rule** (not done): from:formresponses@netlify.com → never spam, mark important, star, categorize Primary.
+6. **Form fix** (not done): submitForm() in index.html shows success even if fetch fails (no res.ok check). Add the check; same for wrap-quote/gift forms; re-run `npm run test:analytics` (must be 20/20).
+7. **Mobile speed number** (not done): run pagespeed.web.dev → Mobile → LCP. Audit said 14.8s before the 24 Nov fix; goal < 2.5s.
+8. **SEO quick wins** (not done): remove self-serving AggregateRating/review schema on homepage; footer links to wrap city pages + cross-link wrap ↔ rental city pages; address/phone/hours visible on wrap city pages; PPF + ceramic coating pages.
+9. **"48+ exotics" claim** — Ali hasn't said whether that's own fleet or partner network. Make the site match reality.
+10. **Wedding Pro (The Knot) strategy call** with Fergal Cassidy was Wed 9 Dec 11:40am — ask what came out of it.
+
+### B. INJURY LAWYER LEAD-GEN (not in the FCE repo)
+- Goal: quiz-style landing pages for every OC + LA city, leads sent to Ali, leads sold to a PI lawyer. Main lawyer: Injury Pro Law (injuryprolaw.com), Brandon Naim, Managing Attorney (UCLA, Pepperdine Caruso JD), 310-497-9967. His site has no address, bar #, case results, reviews or languages listed.
+- Competitor studied: Win Nguyen Law (winn-lawyers.com) + its ad funnel law.winn-lawyers.com/ca-accidents (GoHighLevel funnel fed by Instagram ads; ~143 words, not indexed, zero SEO). Their quiz: accident type → injured → treatment within 30 days → fault (incl. "I was a passenger") → when → have a lawyer ("Yes, but want to switch") → name/email/phone. Headline "California residents could be owed $25,000–$250,000" — DON'T copy that (Rule 7.1 misleading-communication risk).
+- Built so far:
+  - Design canvas (3 screens: city landing page, clickable mobile quiz with HOT/WARM/REVIEW scoring, sample lead-alert text): https://claude.ai/artifact/8fEpzwctb9w2cwPPsHz4sj
+  - Downloadable index.html (full landing page, working quiz, demo city switcher for 7 cities, LegalService schema). Not live; no backend yet.
+- ⚠️ COMPLIANCE — UNRESOLVED CONFLICT: Claude recommended pages branded as Injury Pro Law's own ads, flat price per lead (never % of settlement or per signed case), one lawyer only, Brandon approves copy and checks with the State Bar ethics hotline. Reason: in CA, a neutral brand that refers people to lawyers is a "lawyer referral service" that must be State Bar certified (Bus. & Prof. Code §6155; Rule 7.2(b); Jackson v. LegalMatch held an uncertified lead-gen site was a referral service). In a separate chat (26 Nov) Ali said he wants a neutral "legal advocate" brand that names no lawyer. That is exactly the referral-service setup — settle this with Brandon/an ethics lawyer BEFORE building or spending on ads.
+- Recommended plan: (1) lock deal terms in writing (price per qualified lead, "qualified" = HOT/WARM score, 72-hr dispute window, monthly cap, 5-min callback); (2) Ali-owned domain; (3) Netlify site + Netlify Function → Supabase + instant SMS to lawyer + auto-text to lead, Meta Pixel + CAPI, UTM capture; (4) Meta video ads to 10 pilot cities (Santa Ana, Anaheim, Irvine, Garden Grove, Huntington Beach, Costa Mesa, Long Beach, LA, Torrance, Pasadena); (5) expand to ~120 OC/LA city pages + case-type pages for SEO.
+- Waiting on Ali: domain name, deal terms with Brandon, Brandon's real results/bar #/address/headshot/Spanish?, brand decision (see compliance flag).
+
+### C. HOW THE MACHINES/REPO WORK (reminder)
+- Repo: ~/Desktop/First Class Exotics (iMac and MacBook), GitHub ahojat45/firstclassexotics, Netlify auto-deploys on push to main.
+- Push/pull from **Terminal.app** only (VS Code terminal and Ace are sandboxed). iMac push: `cd ~/Desktop/"First Class Exotics" && git push origin main`. MacBook pull: `cd ~/Desktop/"First Class Exotics" && git pull origin main && git log --oneline -3`.
+- A Claude cloud chat can edit/commit the repo on the iMac through the desktop-app bridge but CANNOT push (no GitHub login) — Ali pushes.
+- Chrome extension hangs on ads.google.com; use the Claude app's built-in browser (Ali must be signed in to ali.hojatkashani@gmail.com there).
+
+---
+
 
 ## 27 NOV 2026 — HANDOFF (Claude cloud session, work from 24–27 Nov)
 
