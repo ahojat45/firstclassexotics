@@ -28,9 +28,11 @@ there is no rental campaign, so Ads is NOT why rental bookings dropped.**
   (`netlify api …` works; spam list = `GET /api/v1/forms/<id>/submissions?state=spam`).
 
 ### 🔴 STILL OPEN — Ali to do (payment steps are his; Claude never enters cards)
-1. **Wix card** — $35 "Launch Premium" renewal FAILED 10 Dec on compromised **Visa 6616**. Nameservers are
-   **ns12/ns13.wixdns.net**, so Wix hosts DNS for the site (A 75.2.60.5 → Netlify) AND Google Workspace MX.
-   If the plan lapses and DNS breaks, site + email go down. Update card in Wix → Premium Subscriptions. MOST URGENT.
+1. ~~Wix card~~ — **RESOLVED.** The 10 Dec failure email was the first try on old Visa 6616; Ali's Wix screenshot
+   (13 Dec) shows Premium Plan "Launch" paid **10 Dec on Visa 3362**, Active, next 10 Jan 2027; Ascend Basic next
+   24 Dec; domain renews 3 Apr 2027 (Visa 3362); "Billing issues 0". Keep in mind: nameservers are
+   **ns12/ns13.wixdns.net**, so Wix hosts DNS for the site (A 75.2.60.5 → Netlify) AND Google Workspace MX —
+   never let these Wix subscriptions lapse.
 2. **Google Ads overdue balance** — red banner "Your ads aren't running – make a payment towards your overdue
    account balance". 0 impressions/clicks 6–12 Dec. Add new card (Billing → Payment methods → primary, remove
    6616), pay the balance even while paused. Overdue amount + failure date NOT yet seen. Google Ads consultation
@@ -48,7 +50,7 @@ there is no rental campaign, so Ads is NOT why rental bookings dropped.**
 - Google Business Profile live: 5.0★, 99 reviews. "exotic car rental orange county": **#1 in Maps pack**,
   #3 organic, #1 on Yelp's list. Competitors in pack: Platinum Exotics, Jungle Exotic Rentals.
 - GA4 last 7 days (6–12 Dec): 245 users (+6.5%), 406 views (+31%), 11 key events (+175%).
-- Paid OK: Netlify $9 (12 Dec), Elfsight (fixed 11 Dec), Spectrum (12 Dec, autopay re-enrolled), OneStepGPS,
+- Paid OK: Wix (10 Dec, Visa 3362), Netlify $9 (12 Dec), Elfsight (fixed 11 Dec), Spectrum (12 Dec, autopay re-enrolled), OneStepGPS,
   Google Workspace.
 - Search Console emails: Aug 368 clicks / 26.6K impr → Oct 327 / 12.4K. No Nov report received.
 
