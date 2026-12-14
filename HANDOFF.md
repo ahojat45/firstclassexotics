@@ -1,8 +1,68 @@
-# First Class Exotics — handoff (27 Sep 2026, latest section 13 Dec — read START HERE)
+# First Class Exotics — handoff (27 Sep 2026, latest section 13 Dec evening AUDIT — read START HERE)
 Paste this whole file into a new Claude session to restore context.
 **`HANDOFF.md` is the authoritative copy.** The dated files are historical snapshots.
 Verified against the repo, production, or Gmail on the date each item is stamped —
 nothing here is carried forward on faith.
+
+## 13 DEC 2026 (evening) — FULL AUDIT: "business slowed, is anything broken/unpaid?"
+Claude Code desktop session on the iMac. Verified live, in Gmail, Netlify API and Ali's screenshots on 13 Dec.
+
+### Verdict
+Nothing on Google or the site is broken or penalized. Slowdown = Google Ads stopped by an unpaid balance
+(wrap leads only) + slow/missed replies + December seasonality. **Google Ads only ever ran a wrap campaign —
+there is no rental campaign, so Ads is NOT why rental bookings dropped.**
+
+### Fixed / done today
+- **Form false-success bug fixed + LIVE** (commit cd30130, pushed by Ali). submitForm / submitWrap / gift handler
+  now `throw` on `!res.ok` → visitor sees the call/text fallback, and fce-analytics no longer counts a failed send
+  as generate_lead. 13 files (index, gift, vinyl-wrap + 10 wrap city pages). test:analytics 20/20; failure path
+  simulated on index, wrap hub, wrap-irvine, gift. Verified live via curl.
+- **Google Ads PAUSED by Ali** (13 Dec ~5:25pm): campaign "Wraps - Search - OC" ($16/day; "Ceramic Coating" is an
+  ad group inside it, not a campaign) + rule "Re-enable morning". Ali confirmed in chat; Claude saw the "Pausing"
+  toast but NOT a final Rules screenshot.
+- **Netlify spam folders checked via API** (newest 100 booking spam back to 6 Nov, 20 wrap-quote, 20 gift):
+  ALL junk (promo-code bots, "RobertBralt", lead-gen agency pitches, "Test User +7999…"). No real lead lost to spam.
+  The 13 Dec 2:06pm booking, 9 Dec wrap, 6 Dec gift submissions with no email = bots.
+- Netlify login: account is **email+password** (ali@firstclassexotics.com), NOT Google — "Continue with Google"
+  fails with "email already in use". Ali reset the password and is in. Netlify CLI on the iMac is logged in
+  (`netlify api …` works; spam list = `GET /api/v1/forms/<id>/submissions?state=spam`).
+
+### 🔴 STILL OPEN — Ali to do (payment steps are his; Claude never enters cards)
+1. **Wix card** — $35 "Launch Premium" renewal FAILED 10 Dec on compromised **Visa 6616**. Nameservers are
+   **ns12/ns13.wixdns.net**, so Wix hosts DNS for the site (A 75.2.60.5 → Netlify) AND Google Workspace MX.
+   If the plan lapses and DNS breaks, site + email go down. Update card in Wix → Premium Subscriptions. MOST URGENT.
+2. **Google Ads overdue balance** — red banner "Your ads aren't running – make a payment towards your overdue
+   account balance". 0 impressions/clicks 6–12 Dec. Add new card (Billing → Payment methods → primary, remove
+   6616), pay the balance even while paused. Overdue amount + failure date NOT yet seen. Google Ads consultation
+   booked **Tue 12 Jan 2027 10–10:30am PT** (Ramanpreet Kaur) — invite not yet accepted.
+3. **Pushover dead since 22 Sep** — Apple reported device "firstclassexotics" unreachable. No phone lead alerts
+   since then. Reopen/reinstall the app and send a test.
+4. **Unanswered leads** (no email reply found; Ali may have texted): Alyssa Gomez 488 for 13 Dec (949-356-2151,
+   wants a couple of hours), Amar Shah F8 Spider 24 Jan wedding (951-271-1682, UNREAD), Sonal Patel GT3 RS
+   13–15 Feb wedding, William Lloyd 458 24–26 Dec (Christmas gift), Cesar Centeno Hellcat satin black wrap.
+5. Gmail filter for formresponses@netlify.com → Primary/star — still not done.
+
+### Healthy (checked 13 Dec)
+- Site: all pages 200, <0.7s; apex → www 301; robots OK; GA4 G-E655N33GPP present; SSL valid to 19 Jan 2027
+  (Netlify auto-renews). Domain at Network Solutions, expires **4 May 2027**.
+- Google Business Profile live: 5.0★, 99 reviews. "exotic car rental orange county": **#1 in Maps pack**,
+  #3 organic, #1 on Yelp's list. Competitors in pack: Platinum Exotics, Jungle Exotic Rentals.
+- GA4 last 7 days (6–12 Dec): 245 users (+6.5%), 406 views (+31%), 11 key events (+175%).
+- Paid OK: Netlify $9 (12 Dec), Elfsight (fixed 11 Dec), Spectrum (12 Dec, autopay re-enrolled), OneStepGPS,
+  Google Workspace.
+- Search Console emails: Aug 368 clicks / 26.6K impr → Oct 327 / 12.4K. No Nov report received.
+
+### Lead volume (Netlify emails, incl. a little spam)
+~18 Oct · ~13 Nov · 4 for 1–13 Dec. Gaps with zero: 2–14 Nov, 4–13 Dec. Adobe Sign contracts: ~15 signed
+1 Nov – 6 Dec, then 1 since (Daniel Lin, 6 Dec).
+
+### Other notes
+- BofA flagged "GREENLIGHT DEPOSIT" $542.82 on cards 6616 (21 Nov) and 3362 (26 Nov), both declined;
+  business checking 4140 had insufficient funds 5 Nov — Ali to confirm whether these matter.
+- Chrome extension hangs on app.netlify.com as well as ads.google.com; built-in browser is signed out of both.
+  Easiest: Ali sends screenshots, or use the Netlify CLI.
+
+---
 
 ## 13 DEC 2026 — HANDOFF (Claude cloud chat "Lawyer lead landing pages", 19 Nov – 13 Dec)
 Paste this into a new chat. Nothing in the FCE repo changed after 27 Nov (last commit ca3442d).
