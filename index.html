@@ -2291,7 +2291,7 @@ function submitForm(e){
   const formData=new FormData(form);
   formData.delete('website');
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(formData).toString()})
-    .then(()=>{form.style.display='none';document.getElementById('successMsg').style.display='block';})
+    .then(res=>{if(!res.ok)throw new Error('HTTP '+res.status);form.style.display='none';document.getElementById('successMsg').style.display='block';})
     .catch(()=>{alert('Something went wrong. Please call or text Ali directly at (949) 294-5958.');});
 }
 
